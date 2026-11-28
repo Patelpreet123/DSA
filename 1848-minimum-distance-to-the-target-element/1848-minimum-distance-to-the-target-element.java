@@ -1,0 +1,29 @@
+class Solution {
+    public int getMinDistance(int[] nums, int target, int start) {
+        int x=-1;
+        for(int i=start;i<nums.length;i++){
+            if(nums[i]==target){
+                x=i-start;
+                break;
+            }
+        }
+        int y=-1;
+        for(int i=start;i>=0;i--){
+            if(nums[i]==target){
+                y=start-i;
+                break;
+            }
+        }
+        if(x==-1){
+            return y;
+        }
+        if(y==-1){
+            return x;
+        }
+        return Math.min(x,y);
+    }
+}
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
