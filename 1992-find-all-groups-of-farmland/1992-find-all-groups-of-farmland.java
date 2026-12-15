@@ -5,7 +5,7 @@ class Solution {
         List<int[]> ans=new ArrayList<>();
         for(int i=0;i<n;i++){
             for(int j=0;j<m;j++){
-                if(land[i][j]==1){
+                if((land[i][j]==1)&&(i==0||land[i-1][j]==0)&&(j==0||land[i][j-1]==0)){
                     int r=j+1;
                     int d=i+1;
                     while(r<m&&land[i][r]==1){
@@ -15,11 +15,6 @@ class Solution {
                         d++;
                     }
                     ans.add(new int[]{i,j,d-1,r-1});
-                    for(int i1=i;i1<d;i1++){
-                        for(int j1=j;j1<r;j1++){
-                            land[i1][j1]=0;
-                        }
-                    }
                 }
             }
         }
