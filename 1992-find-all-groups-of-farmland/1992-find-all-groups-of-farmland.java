@@ -1,12 +1,25 @@
 class Solution {
     public int[][] findFarmland(int[][] land) {
+        int n=land.length;
+        int m=land[0].length;
         List<int[]> ans=new ArrayList<>();
-        for(int i=0;i<land.length;i++){
-            for(int j=0;j<land[0].length;j++){
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
                 if(land[i][j]==1){
-                    int[] x={i,j,i,j};
-                    dfs(land,i,j,x);
-                    ans.add(x);
+                    int r=j+1;
+                    int d=i+1;
+                    while(r<m&&land[i][r]==1){
+                        r++;
+                    }
+                    while(d<n&&land[d][j]==1){
+                        d++;
+                    }
+                    ans.add(new int[]{i,j,d-1,r-1});
+                    for(int i1=i;i1<d;i1++){
+                        for(int j1=j;j1<r;j1++){
+                            land[i1][j1]=0;
+                        }
+                    }
                 }
             }
         }
@@ -15,16 +28,6 @@ class Solution {
             a[i]=ans.get(i);
         }
         return a;
-    }
-    void dfs(int[][] land,int i,int j,int[] x){
-        if(i<0||j<0||i>=land.length||j>=land[0].length||land[i][j]==0){
-            return;
-        }
-        land[i][j]=0;
-        x[2]=Math.max(i,x[2]);
-        x[3]=Math.max(j,x[3]);
-        dfs(land,i+1,j,x);
-        dfs(land,i,j+1,x);
     }
 }
 
