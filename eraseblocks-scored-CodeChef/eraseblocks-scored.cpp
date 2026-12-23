@@ -6,13 +6,13 @@ int main() {
     int t;
     cin>>t;
     while(t--){
-        int n;
+        long long n;
         cin>>n;
         string s;
         cin>>s;
-        int x=0;
-        int a[3]={1,0,0};
-        int x1=0;
+        long long x=0;
+        long long a[3]={1,0,0};
+        long long x1=0;
         for(int i=1;i<n;i++){
             if(s[i-1]!=s[i]){
                 x1++;
