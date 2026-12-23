@@ -11,12 +11,20 @@ int main() {
         string s;
         cin>>s;
         int a[26]={0};
-        for(int i=0;i<n;i++){
-            a[s[i]-'a']++;
+        int i=0;
+        while(i<n){
+            int j=i;
+            while(j<n&&s[i]==s[j]){
+                j++;
+            }
+            if((j-i)%2==1){
+                a[s[i]-'a']=1;
+            }
+            i=j;
         }
         string s1;
         for(int i=0;i<26;i++){
-            if(a[i]%2==0){
+            if(a[i]==0){
                 s1=s1+(char)('a'+i);
             }
         }
