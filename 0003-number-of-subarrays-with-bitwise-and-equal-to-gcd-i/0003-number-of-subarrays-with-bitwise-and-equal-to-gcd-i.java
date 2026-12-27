@@ -7,6 +7,9 @@ class Solution {
             y.add(new int[]{x1,x1,1});
             for(int[] a:x){
                 int a1=a[0]&x1;
+                if(a1==0){
+                    break;
+                }
                 int g=gcd(x1,a[1]);
                 int[] l=y.get(y.size()-1);
                 if(a1==l[0]&&g==l[1]){
